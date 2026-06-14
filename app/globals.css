@@ -1,0 +1,61 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #f8f5ef;
+  color: #102a2a;
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes hb-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hb-fade { animation: hb-fade 0.4s ease both; }
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-teal/40 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-teal text-white shadow-sm hover:bg-teal-hover;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-navy shadow-sm hover:bg-gold-hover hover:text-white;
+  }
+  .btn-navy {
+    @apply btn bg-navy text-white hover:bg-navy/90;
+  }
+  .btn-outline {
+    @apply btn border-2 border-teal bg-teal/5 text-teal hover:bg-teal/10;
+  }
+  .btn-ghost {
+    @apply btn text-teal hover:bg-teal/10;
+  }
+  .btn-soft {
+    @apply btn border-2 border-teal bg-soft text-teal hover:bg-soft-hover;
+  }
+  .btn-owner {
+    @apply btn bg-own text-white shadow-sm hover:bg-own-hover;
+  }
+  .card {
+    @apply rounded-xl border border-border bg-card shadow-card;
+  }
+  .input {
+    @apply w-full rounded-lg border border-border bg-white px-3 py-2.5 text-sm text-ink placeholder:text-muted focus:border-teal focus:outline-none focus:ring-2 focus:ring-teal/20;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .section {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+}
